@@ -1,0 +1,321 @@
+/* ========================
+   NAVIGATION
+   ======================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: var(--space-md) 0;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(248, 246, 240, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-cream);
+  transition: color var(--duration-normal) var(--ease-out);
+  letter-spacing: -0.01em;
+}
+
+.is-scrolled .nav__logo {
+  color: var(--color-charcoal);
+}
+
+.nav__links {
+  display: none;
+  gap: var(--space-lg);
+}
+
+.nav__link {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  position: relative;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.is-scrolled .nav__link {
+  color: var(--color-text);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-yellow);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.nav__link:hover::after {
+  width: 100%;
+}
+
+.nav__phone {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--color-cream);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.is-scrolled .nav__phone {
+  color: var(--color-yellow-dark);
+}
+
+/* Hamburger */
+.nav__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 201;
+}
+
+.nav__toggle-line {
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-cream);
+  transition: all var(--duration-normal) var(--ease-out);
+  transform-origin: center;
+}
+
+.is-scrolled .nav__toggle-line {
+  background-color: var(--color-charcoal);
+}
+
+.nav__toggle.is-active .nav__toggle-line {
+  background-color: var(--color-cream);
+}
+
+.nav__toggle.is-active .nav__toggle-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav__toggle.is-active .nav__toggle-line:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle.is-active .nav__toggle-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--color-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: circle(0% at calc(100% - 40px) 40px);
+  transition: clip-path var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.mobile-menu.is-open {
+  clip-path: circle(150% at calc(100% - 40px) 40px);
+  pointer-events: all;
+}
+
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.mobile-menu__link {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  color: var(--color-charcoal);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
+}
+
+.mobile-menu.is-open .mobile-menu__link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu.is-open .mobile-menu__link:nth-child(1) { transition-delay: 200ms; }
+.mobile-menu.is-open .mobile-menu__link:nth-child(2) { transition-delay: 280ms; }
+.mobile-menu.is-open .mobile-menu__link:nth-child(3) { transition-delay: 360ms; }
+.mobile-menu.is-open .mobile-menu__link:nth-child(4) { transition-delay: 440ms; }
+.mobile-menu.is-open .mobile-menu__link:nth-child(5) { transition-delay: 520ms; }
+.mobile-menu.is-open .mobile-menu__link:nth-child(6) { transition-delay: 600ms; }
+
+/* ========================
+   MENU CARD
+   ======================== */
+.menu-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.menu-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.menu-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+/* The top-down ("from above") shot is layered over the close-up
+   and revealed on hover via a cross-fade. */
+.menu-card__image--top {
+  opacity: 0;
+}
+
+.menu-card:hover .menu-card__image--base {
+  opacity: 0;
+}
+
+.menu-card:hover .menu-card__image--top {
+  opacity: 1;
+}
+
+.menu-card:hover .menu-card__image {
+  transform: scale(1.04);
+}
+
+.menu-card__body {
+  padding: var(--space-md);
+}
+
+.menu-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.menu-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.menu-card__weight {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.menu-card__ingredients {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-sm);
+}
+
+.menu-card__price {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-charcoal);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.menu-card:hover .menu-card__price {
+  color: var(--color-azure);
+}
+
+/* ========================
+   LIST ITEM (Drinks, Extras)
+   ======================== */
+.list-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-cream-dark);
+}
+
+.list-item__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.list-item__detail {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-left: var(--space-sm);
+}
+
+.list-item__price {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: auto;
+  padding-left: var(--space-md);
+}
+
+.list-item__left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* ========================
+   EXTRAS CATEGORY
+   ======================== */
+.extras-category {
+  margin-bottom: var(--space-lg);
+}
+
+.extras-category__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-yellow-dark);
+  margin-bottom: var(--space-sm);
+}

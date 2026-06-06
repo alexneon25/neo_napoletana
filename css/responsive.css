@@ -1,0 +1,63 @@
+/* Tablet */
+@media (min-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .list-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-xl);
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nav__links {
+    display: flex;
+  }
+
+  .nav__phone {
+    display: block;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .menu-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-line {
+    animation: none;
+  }
+
+  .menu-card {
+    transition: none;
+  }
+
+  .menu-card__image {
+    transition: none;
+  }
+
+  .mobile-menu {
+    transition: none;
+  }
+
+  .mobile-menu__link {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .loader {
+    display: none !important;
+  }
+}
